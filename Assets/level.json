@@ -1,0 +1,10 @@
+{
+  "KnifeCount": 10,
+  "Obstacles": [
+    { "Type": "knife", "Angle": 0 },
+    { "Type": "apple", "Angle": 20 },
+    { "Type": "apple", "Angle": 45 },
+    { "Type": "apple", "Angle": 270 },
+    { "Type": "knife", "Angle": 180 }
+  ]
+}
