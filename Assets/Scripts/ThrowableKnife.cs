@@ -1,9 +1,14 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class ThrowableKnife : MonoBehaviour
 {
+	public event Action<ThrowableKnife> OnAppleHit = null;
+	public event Action<ThrowableKnife> OnKnifeHit = null;
+	public event Action<ThrowableKnife> OnWoodHit = null;
+
 	private Rigidbody2D m_Rigidbody = null;
 
 	private void Awake()
@@ -24,17 +29,18 @@ public class ThrowableKnife : MonoBehaviour
 			m_Rigidbody.velocity = Vector2.zero;
 			transform.SetParent(wood.transform);
 			gameObject.AddComponent<KnifeObstacle>();
+			OnWoodHit?.Invoke(this);
+			
 			Destroy(this);
 		}
-		
-		if (collision.TryGetComponent<AppleObstacle>(out var apple))
+		else if (collision.TryGetComponent<AppleObstacle>(out var apple))
 		{
+			OnAppleHit?.Invoke(this);
 			Destroy(apple.gameObject);
 		}
-		
-		if (collision.TryGetComponent<KnifeObstacle>(out var knife))
+		else if (collision.TryGetComponent<KnifeObstacle>(out var knife))
 		{
-			Destroy(knife.gameObject);
+			OnKnifeHit?.Invoke(this);
 		}
 	}
 }
