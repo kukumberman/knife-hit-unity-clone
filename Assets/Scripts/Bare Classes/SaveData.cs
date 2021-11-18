@@ -9,5 +9,6 @@ public class SaveData
     public int Money = 0;
     public int MaxLevelReached = 0;
     public int MaxScore = 0;
-    public List<int> KnifeCollectionIndexes = new List<int>();
+    public int CurrentKnifeIndex = 0;
+    public List<int> KnifeCollectionIndexes = new List<int>() { 0 };
 }
