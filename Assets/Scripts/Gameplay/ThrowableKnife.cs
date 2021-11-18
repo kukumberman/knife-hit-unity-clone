@@ -27,7 +27,7 @@ public class ThrowableKnife : MonoBehaviour
 		if (collision.TryGetComponent<WoodBlock>(out var wood))
 		{
 			m_Rigidbody.velocity = Vector2.zero;
-			transform.SetParent(wood.transform);
+			transform.SetParent(wood.ObstaclesParent);
 			gameObject.AddComponent<KnifeObstacle>();
 			OnWoodHit?.Invoke(this);
 			

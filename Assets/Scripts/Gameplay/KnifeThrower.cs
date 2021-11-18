@@ -13,18 +13,12 @@ public class KnifeThrower : MonoBehaviour
 
     private ThrowableKnife m_Knife = null;
 
-	private void Start()
-	{
-		CreateKnife();
-	}
-
 	public void Throw()
 	{
 		m_Knife.Move(m_KnifeSpeed);
-		CreateKnife();
 	}
 
-	private void CreateKnife()
+	public void CreateKnife()
 	{
 		m_Knife = Instantiate(m_KnifePrefab, m_SpawnPoint.position, Quaternion.identity);
 

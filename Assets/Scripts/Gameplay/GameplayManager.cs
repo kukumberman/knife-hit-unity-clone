@@ -17,24 +17,43 @@ public class GameplayManager : MonoBehaviour
 		}
 	}
 
+	public class OnLevelStartedEventArgs
+	{
+		public int LevelIndex { get; }
+
+		public SerializedLevel Level { get; }
+
+		public OnLevelStartedEventArgs(SerializedLevel level, int index)
+		{
+			Level = level;
+			LevelIndex = index;
+		}
+	}
+
+	public event Action<OnLevelStartedEventArgs> OnLevelStarted = null;
+
 	public event Action<OnKnifeCountChangedEventArgs> OnKnifeCountChanged = null;
 
 	public event Action OnGameFailure = null;
 
-    public TextAsset config = null; //todo
+    [SerializeField] TextAsset m_Config = null; //todo
 
-    private ObstacleSpawner m_ObstacleSpawner = null;
 	private KnifeThrower m_KnifeThrower = null;
+	private Wallet m_Wallet = null;
+	private ScoreHandler m_ScoreHandler = null;
 
 	private int m_CurrentKnifeCount = 0;
 	private int m_MaxKnifeCount = 0;
 
 	private bool IsKnifeAllowed = true;
 
+	private int m_LevelIndex = 0;
+
 	private void Awake()
 	{
-		m_ObstacleSpawner = FindObjectOfType<ObstacleSpawner>();
 		m_KnifeThrower = FindObjectOfType<KnifeThrower>();
+		m_Wallet = FindObjectOfType<Wallet>();
+		m_ScoreHandler = FindObjectOfType<ScoreHandler>();
 	}
 
 	private void OnEnable()
@@ -49,24 +68,38 @@ public class GameplayManager : MonoBehaviour
 
 	private void Start()
 	{
-		SerializedLevel level = JsonUtility.FromJson<SerializedLevel>(config.text);
-		m_ObstacleSpawner.Spawn(level.Obstacles);
-
-		m_CurrentKnifeCount = m_MaxKnifeCount = level.KnifeCount;
-		SyncKnifes();
+		SpawnLevel();
 	}
 
 	private void Update()
 	{
 		if (!IsKnifeAllowed) return;
 
+		if (m_CurrentKnifeCount == 0) return;
+
 		if (HasClicked())
 		{
 			m_KnifeThrower.Throw();
 
+			if (m_CurrentKnifeCount > 1)
+			{
+				m_KnifeThrower.CreateKnife();
+			}
+
 			m_CurrentKnifeCount -= 1;
 			SyncKnifes();
 		}
+	}
+
+	private void SpawnLevel()
+	{
+		SerializedLevel level = JsonUtility.FromJson<SerializedLevel>(m_Config.text);
+
+		OnLevelStarted?.Invoke(new OnLevelStartedEventArgs(level, m_LevelIndex));
+
+		m_CurrentKnifeCount = m_MaxKnifeCount = level.KnifeCount;
+
+		m_KnifeThrower.CreateKnife();
 	}
 
 	private bool HasClicked()
@@ -90,24 +123,29 @@ public class GameplayManager : MonoBehaviour
 	{
 		knife.OnKnifeHit -= OnKnifeHit;
 
-		OnGameFailure?.Invoke();
-
 		IsKnifeAllowed = false;
+
+		OnGameFailure?.Invoke();
 	}
 
 	private void OnAppleHit(ThrowableKnife knife)
 	{
 		knife.OnAppleHit -= OnAppleHit;
 
-		// todo: money
+		m_Wallet.AddOrSubtractValue(10);
 	}
 
 	private void OnWoodHit(ThrowableKnife knife)
 	{
 		knife.OnWoodHit -= OnWoodHit;
 
-		//todo: score
+		m_ScoreHandler.AddScore(1);
+		
+		if (m_CurrentKnifeCount == 0)
+		{
+			m_LevelIndex++;
 
-		//if last hit - go next
+			SpawnLevel();
+		}
 	}
 }

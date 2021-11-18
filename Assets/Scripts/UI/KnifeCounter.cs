@@ -11,8 +11,6 @@ public class KnifeCounter : MonoBehaviour
 
 	private KnifeIcon[] m_KnifeIcons = null;
 
-	private bool isFirstTime = true;
-
 	private void Awake()
 	{
         m_GameplayManager = FindObjectOfType<GameplayManager>();
@@ -21,23 +19,23 @@ public class KnifeCounter : MonoBehaviour
 	private void OnEnable()
 	{
 		m_GameplayManager.OnKnifeCountChanged += M_GameplayManager_OnKnifeCountChanged;
+		m_GameplayManager.OnLevelStarted += M_GameplayManager_OnLevelStarted;
 	}
-	
 
 	private void OnDisable()
 	{
 		m_GameplayManager.OnKnifeCountChanged -= M_GameplayManager_OnKnifeCountChanged;
+		m_GameplayManager.OnLevelStarted -= M_GameplayManager_OnLevelStarted;
+	}
+
+	private void M_GameplayManager_OnLevelStarted(GameplayManager.OnLevelStartedEventArgs args)
+	{
+		m_IconsParent.DestoryChilds();
+		SpawnIcons(args.Level.KnifeCount);
 	}
 
 	private void M_GameplayManager_OnKnifeCountChanged(GameplayManager.OnKnifeCountChangedEventArgs args)
 	{
-		if (isFirstTime)
-		{
-			// todo: refactoring - spawn icons only when new level started
-			SpawnIcons(args.MaxAmount);
-			isFirstTime = false;
-		}
-
 		UpdateIcons(args.CurrentAmount);
 	}
 
