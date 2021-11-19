@@ -1,11 +1,19 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class ShopVisual : MonoBehaviour
 {
+	[SerializeField] private GameObject m_Content = null;
+
+	[Header("Items")]
     [SerializeField] private ShopItem m_ShopItemPrefab = null;
 	[SerializeField] private Transform m_ItemsParent = null;
+	
+	[Header("Bottom")]
+	[SerializeField] private Button m_BuyRandomItemButton = null;
+	[SerializeField] private GameObject m_BottomLabel = null;
 
 	private ShopItem[] m_ShopItems = null;
 
@@ -14,6 +22,10 @@ public class ShopVisual : MonoBehaviour
 	private void Awake()
 	{
 		m_Shop = FindObjectOfType<ShopManager>();
+
+		m_BuyRandomItemButton.onClick.AddListener(m_Shop.UnlockRandom);
+
+		m_Content.SetActive(false);
 	}
 
 	private void OnEnable()
@@ -32,11 +44,14 @@ public class ShopVisual : MonoBehaviour
 	{
 		SpawnItems();
 		UpdateItems();
+		UpdateBottom();
 	}
 
 	private void M_Shop_OnItemPurchased()
 	{
 		UpdateItems();
+
+		UpdateBottom();
 	}
 
 	private void SpawnItems()
@@ -66,5 +81,12 @@ public class ShopVisual : MonoBehaviour
 		{
 			m_ShopItems[i].UpdateVisual(m_Shop.IsItemSelected(i), m_Shop.IsItemOpened(i));
 		}
+	}
+
+	private void UpdateBottom()
+	{
+		bool state = m_Shop.IsAllKnifesUnlocked();
+		m_BuyRandomItemButton.gameObject.SetActive(!state);
+		m_BottomLabel.SetActive(state);
 	}
 }

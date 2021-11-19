@@ -5,7 +5,8 @@ using UnityEngine.UI;
 
 public class MoneyLabel : MonoBehaviour
 {
-    [SerializeField] private Text m_Label = null;
+	[SerializeField] private string m_DisplayFormat = "{0}";
+	[SerializeField] private Text m_Label = null;
 
     private Wallet m_Wallet = null;
 
@@ -26,6 +27,6 @@ public class MoneyLabel : MonoBehaviour
 
 	private void M_Wallet_OnMoneyChanged(int value)
 	{
-		m_Label.text = $"{value}";
+		m_Label.text = string.Format(m_DisplayFormat, value);
 	}
 }

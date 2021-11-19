@@ -7,6 +7,7 @@ public class ShopManager : MonoBehaviour
 {
 	public event Action OnReady = null;
 	public event Action OnItemPurchased = null;
+	public event Action OnItemChanged = null;
 
     [SerializeField] private int m_KnifePrice = 250;
 	[SerializeField] private Sprite[] m_KnifeSprites = null;
@@ -17,6 +18,8 @@ public class ShopManager : MonoBehaviour
 	private Wallet m_Wallet = null;
 
 	private SaveData m_SaveData = null;
+
+	public bool IsReady { get; private set; }
 
 	private void Awake()
 	{
@@ -37,6 +40,8 @@ public class ShopManager : MonoBehaviour
 	private void M_SaveManager_OnSaveLoaded(SaveData data)
 	{
 		m_SaveData = data;
+
+		IsReady = true;
 
 		OnReady?.Invoke();
 	}
@@ -59,8 +64,21 @@ public class ShopManager : MonoBehaviour
 		int randomItemIndex = uniqueIndexes[random];
 
 		m_SaveData.KnifeCollectionIndexes.Add(randomItemIndex);
+		m_SaveData.KnifeCollectionIndexes.Sort();
 
 		m_Wallet.AddOrSubtractValue(-KnifePrice);
+
+		OnItemPurchased?.Invoke();
+	}
+
+	public bool IsAllKnifesUnlocked()
+	{
+		return m_SaveData.KnifeCollectionIndexes.Count == ItemsCount();
+	}
+
+	public Sprite GetCurrentKnifeSprite()
+	{
+		return GetKnifeSprite(m_SaveData.CurrentKnifeIndex);
 	}
 
 	public Sprite GetKnifeSprite(int index)
@@ -87,8 +105,13 @@ public class ShopManager : MonoBehaviour
 	{
 		if (IsItemOpened(index))
 		{
-			m_SaveData.CurrentKnifeIndex = index;
-			m_SaveManager.Save();
+			if (m_SaveData.CurrentKnifeIndex != index)
+			{
+				m_SaveData.CurrentKnifeIndex = index;
+				m_SaveManager.Save();
+
+				OnItemChanged?.Invoke();
+			}
 		}
 	}
 }

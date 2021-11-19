@@ -23,10 +23,13 @@ public class GameplayManager : MonoBehaviour
 
 		public SerializedLevel Level { get; }
 
-		public OnLevelStartedEventArgs(SerializedLevel level, int index)
+		public bool IsBoss { get; }
+
+		public OnLevelStartedEventArgs(SerializedLevel level, int index, bool isBoss)
 		{
 			Level = level;
 			LevelIndex = index;
+			IsBoss = isBoss;
 		}
 	}
 
@@ -36,7 +39,8 @@ public class GameplayManager : MonoBehaviour
 
 	public event Action OnGameFailure = null;
 
-    [SerializeField] TextAsset m_Config = null; //todo
+	[SerializeField] private int m_StageCount = 5;
+	[SerializeField] TextAsset m_Config = null; //todo
 
 	private KnifeThrower m_KnifeThrower = null;
 	private Wallet m_Wallet = null;
@@ -48,6 +52,8 @@ public class GameplayManager : MonoBehaviour
 	private bool IsKnifeAllowed = true;
 
 	private int m_LevelIndex = 0;
+
+	public int StageCount => m_StageCount;
 
 	private void Awake()
 	{
@@ -73,38 +79,48 @@ public class GameplayManager : MonoBehaviour
 
 	private void Update()
 	{
+		if (HasClicked())
+		{
+			HandleClick();
+		}
+	}
+
+	public void HandleClick()
+	{
 		if (!IsKnifeAllowed) return;
 
 		if (m_CurrentKnifeCount == 0) return;
 
-		if (HasClicked())
+		m_KnifeThrower.Throw();
+
+		if (m_CurrentKnifeCount > 1)
 		{
-			m_KnifeThrower.Throw();
-
-			if (m_CurrentKnifeCount > 1)
-			{
-				m_KnifeThrower.CreateKnife();
-			}
-
-			m_CurrentKnifeCount -= 1;
-			SyncKnifes();
+			m_KnifeThrower.CreateKnife();
 		}
+
+		m_CurrentKnifeCount -= 1;
+		SyncKnifes();
 	}
 
 	private void SpawnLevel()
 	{
 		SerializedLevel level = JsonUtility.FromJson<SerializedLevel>(m_Config.text);
 
-		OnLevelStarted?.Invoke(new OnLevelStartedEventArgs(level, m_LevelIndex));
+		OnLevelStarted?.Invoke(new OnLevelStartedEventArgs(level, m_LevelIndex, IsCurrentLevelBoss(m_LevelIndex)));
 
 		m_CurrentKnifeCount = m_MaxKnifeCount = level.KnifeCount;
 
 		m_KnifeThrower.CreateKnife();
 	}
 
+	private bool IsCurrentLevelBoss(int levelIndex)
+	{
+		return (levelIndex + 1) % m_StageCount == 0 && levelIndex > 0;
+	}
+
 	private bool HasClicked()
 	{
-		return Input.GetKeyDown(KeyCode.Mouse0);
+		return Input.GetKeyDown(KeyCode.Q);
 	}
 
 	private void SyncKnifes()

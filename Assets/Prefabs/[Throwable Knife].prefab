@@ -93,6 +93,7 @@ GameObject:
   - component: {fileID: 596712046331231524}
   - component: {fileID: 6674635327755780634}
   - component: {fileID: 596712046331231526}
+  - component: {fileID: 8575783138055256048}
   m_Layer: 0
   m_Name: '[Throwable Knife]'
   m_TagString: Untagged
@@ -153,3 +154,16 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02ad74de6b7db4547966be691ffa3ad8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &8575783138055256048
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 596712046331231525}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bc9c47c6f17a0d04991666f454cd0133, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_SpriteRenderer: {fileID: 596712045343677648}
