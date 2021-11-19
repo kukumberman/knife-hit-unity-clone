@@ -52,9 +52,9 @@ MonoBehaviour:
   m_Image: {fileID: 6837233671126049889}
   m_ActiveColor: {r: 1, g: 0.92156863, b: 0.015686275, a: 1}
   m_InactiveColor: {r: 1, g: 1, b: 1, a: 1}
-  m_DefaultSprite: {fileID: -2807178939379252041, guid: 5340d18fed519b446b074950df7d56e0,
+  m_DefaultSprite: {fileID: -3402650664443708185, guid: 7469c383ab40a424fabac59c737a23e8,
     type: 3}
-  m_BossSprite: {fileID: -5239317841416608964, guid: 5340d18fed519b446b074950df7d56e0,
+  m_BossSprite: {fileID: -6958253165671121695, guid: 7469c383ab40a424fabac59c737a23e8,
     type: 3}
 --- !u!1 &8117445683838321654
 GameObject:
@@ -120,7 +120,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -2807178939379252041, guid: 5340d18fed519b446b074950df7d56e0,
+  m_Sprite: {fileID: -3402650664443708185, guid: 7469c383ab40a424fabac59c737a23e8,
     type: 3}
   m_Type: 0
   m_PreserveAspect: 0

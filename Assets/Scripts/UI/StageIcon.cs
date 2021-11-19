@@ -18,6 +18,8 @@ public class StageIcon : MonoBehaviour
     public void UpdateSprite(bool isBoss)
 	{
         m_Image.sprite = isBoss ? m_BossSprite : m_DefaultSprite;
+        int size = isBoss ? 100 : 50;
+        (m_Image.transform as RectTransform).sizeDelta = Vector2.one * size;
 	}
 
     public void UpdateColor(bool active)
