@@ -23,4 +23,10 @@ public static class Extensions
 		yield return new WaitForSeconds(delay);
 		action();
 	}
+
+	public static float Remap(this float input, float oldLow, float oldHigh, float newLow, float newHigh)
+	{
+		float t = Mathf.InverseLerp(oldLow, oldHigh, input);
+		return Mathf.Lerp(newLow, newHigh, t);
+	}
 }

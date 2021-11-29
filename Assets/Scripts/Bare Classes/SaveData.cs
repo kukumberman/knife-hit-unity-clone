@@ -11,4 +11,5 @@ public class SaveData
     public int MaxScore = 0;
     public int CurrentKnifeIndex = 0;
     public List<int> KnifeCollectionIndexes = new List<int>() { 0 };
+    public long LastTimeRewardedVideoWatched = 0;
 }
