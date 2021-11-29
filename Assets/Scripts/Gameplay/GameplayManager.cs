@@ -37,10 +37,14 @@ public class GameplayManager : MonoBehaviour
 
 	public event Action<OnKnifeCountChangedEventArgs> OnKnifeCountChanged = null;
 
+	public event Action OnLevelCompleted = null;
+
 	public event Action OnGameFailure = null;
 
+	[SerializeField] private int m_MoneyAppleHitReward = 5;
 	[SerializeField] private int m_StageCount = 5;
 	[SerializeField] TextAsset m_Config = null; //todo
+
 
 	private KnifeThrower m_KnifeThrower = null;
 	private Wallet m_Wallet = null;
@@ -141,14 +145,14 @@ public class GameplayManager : MonoBehaviour
 
 		IsKnifeAllowed = false;
 
-		OnGameFailure?.Invoke();
+		this.InvokeDelayed(1, () => OnGameFailure?.Invoke());
 	}
 
 	private void OnAppleHit(ThrowableKnife knife)
 	{
 		knife.OnAppleHit -= OnAppleHit;
 
-		m_Wallet.AddOrSubtractValue(10);
+		m_Wallet.AddOrSubtractValue(m_MoneyAppleHitReward);
 	}
 
 	private void OnWoodHit(ThrowableKnife knife)
@@ -161,7 +165,9 @@ public class GameplayManager : MonoBehaviour
 		{
 			m_LevelIndex++;
 
-			SpawnLevel();
+			OnLevelCompleted?.Invoke();
+
+			this.InvokeDelayed(1, SpawnLevel);
 		}
 	}
 }

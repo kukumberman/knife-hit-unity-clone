@@ -1,9 +1,13 @@
 ﻿using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using System;
 
 public class ObstacleSpawner : MonoBehaviour
 {
+    public event Action<GameObject> OnObstacleSpawned = null;
+    public event Action OnSpawnComplete = null;
+
     [SerializeField] private float m_Radius = 1;
 
     [Header("Prefabs")]
@@ -51,14 +55,20 @@ public class ObstacleSpawner : MonoBehaviour
 
             Quaternion rot = Quaternion.AngleAxis(obstacle.Angle, Vector3.back);
 
+            GameObject o = null;
+
             if (obstacle.IsKnife())
             {
-                Instantiate(m_KnifePrefab, pos, rot, m_Wood.ObstaclesParent);
+                o = Instantiate(m_KnifePrefab, pos, rot, m_Wood.ObstaclesParent);
             }
             else if (obstacle.IsApple())
             {
-                Instantiate(m_ApplePrefab, pos, rot, m_Wood.ObstaclesParent);
+                o = Instantiate(m_ApplePrefab, pos, rot, m_Wood.ObstaclesParent);
             }
+
+            OnObstacleSpawned?.Invoke(o);
         }
+
+        OnSpawnComplete?.Invoke();
     }
 }

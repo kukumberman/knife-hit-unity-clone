@@ -32,7 +32,7 @@ public class ScoreHandler : MonoBehaviour
 	{
 		m_SaveData = data;
 
-		m_CurrentScore = m_SaveData.MaxScore;
+		//m_CurrentScore = m_SaveData.MaxScore;
 
 		OnLevelScoreChanged?.Invoke(m_SaveData.MaxLevelReached);
 
