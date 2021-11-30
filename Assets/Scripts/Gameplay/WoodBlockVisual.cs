@@ -8,6 +8,7 @@ public class WoodBlockVisual : MonoBehaviour
     [SerializeField] private SpriteRenderer m_SpriteRenderer = null;
 
     [SerializeField] private Sprite m_DefaultSprite = null;
+	[SerializeField] private bool m_IsBossesRandomized = false;
     [SerializeField] private Sprite[] m_BossSprites = null;
 
 	[Header("Wood Tween Params")]
@@ -29,6 +30,11 @@ public class WoodBlockVisual : MonoBehaviour
 
 		m_GameplayManager = FindObjectOfType<GameplayManager>();
 		m_ObstacleSpawner = FindObjectOfType<ObstacleSpawner>();
+
+		if (m_IsBossesRandomized)
+		{
+			Extensions.Shuffle(m_BossSprites);
+		}
 	}
 
 	private void OnEnable()

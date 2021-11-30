@@ -839,6 +839,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_SpriteRenderer: {fileID: 539031115}
   m_DefaultSprite: {fileID: 21300000, guid: 1a05bc95989182e45958c91d5ece62bb, type: 3}
+  m_IsBossesRandomized: 1
   m_BossSprites:
   - {fileID: 21300000, guid: 7277419b649c58e439f410337b3e6ff9, type: 3}
   - {fileID: 21300000, guid: 5b51f3f00fdfb91468f64d7d9f35d96d, type: 3}
