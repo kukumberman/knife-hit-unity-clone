@@ -43,7 +43,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 45e3776011d18924a8855a0c1fb81325, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_KnifePrice: 250
+  m_KnifePrice: 75
   m_KnifeSprites:
   - {fileID: 6451372391810073714, guid: d31a5e8a6d3e145429afc41b14037531, type: 3}
   - {fileID: -3625754978343299632, guid: d31a5e8a6d3e145429afc41b14037531, type: 3}
@@ -52,3 +52,6 @@ MonoBehaviour:
   - {fileID: -5370103774534321317, guid: d31a5e8a6d3e145429afc41b14037531, type: 3}
   - {fileID: -5027416870701574707, guid: d31a5e8a6d3e145429afc41b14037531, type: 3}
   - {fileID: -7922028502863866177, guid: d31a5e8a6d3e145429afc41b14037531, type: 3}
+  - {fileID: 5819371756889552320, guid: 8a40edf70f6ed6241bf8d2b57809213a, type: 3}
+  - {fileID: 3098209153548932602, guid: 8a40edf70f6ed6241bf8d2b57809213a, type: 3}
+  - {fileID: 5561447237526597566, guid: 8a40edf70f6ed6241bf8d2b57809213a, type: 3}

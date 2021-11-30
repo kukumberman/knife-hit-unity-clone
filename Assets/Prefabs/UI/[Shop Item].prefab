@@ -210,6 +210,6 @@ MonoBehaviour:
   m_BackgroundImage: {fileID: 556549876050504872}
   m_KnifeImage: {fileID: 556549874776958190}
   m_Button: {fileID: 556549876050504873}
-  m_LockedColor: {r: 0, g: 0, b: 0, a: 1}
-  m_OpenedColor: {r: 0, g: 0, b: 1, a: 1}
-  m_SelectedColor: {r: 0, g: 1, b: 0, a: 1}
+  m_LockedColor: {r: 0.2924528, g: 0.2924528, b: 0.2924528, a: 1}
+  m_OpenedColor: {r: 0.09803922, g: 0.5176471, b: 1, a: 1}
+  m_SelectedColor: {r: 0, g: 0.8156863, b: 0.29803923, a: 1}
