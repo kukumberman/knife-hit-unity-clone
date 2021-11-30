@@ -43,8 +43,11 @@ public class GameplayManager : MonoBehaviour
 
 	[SerializeField] private int m_MoneyAppleHitReward = 5;
 	[SerializeField] private int m_StageCount = 5;
-	[SerializeField] TextAsset m_Config = null; //todo
 
+	[Header("Levels")]
+	[SerializeField] private bool m_IsRandomizedLevels = true;
+	[SerializeField] private TextAsset m_Config = null;
+	[SerializeField] private int m_SelectedLevelIndex = 0;
 
 	private KnifeThrower m_KnifeThrower = null;
 	private Wallet m_Wallet = null;
@@ -57,6 +60,8 @@ public class GameplayManager : MonoBehaviour
 
 	private int m_LevelIndex = 0;
 
+	private SerializedLevelData m_LevelData = null;
+
 	public int StageCount => m_StageCount;
 
 	private void Awake()
@@ -64,6 +69,14 @@ public class GameplayManager : MonoBehaviour
 		m_KnifeThrower = FindObjectOfType<KnifeThrower>();
 		m_Wallet = FindObjectOfType<Wallet>();
 		m_ScoreHandler = FindObjectOfType<ScoreHandler>();
+
+		m_LevelData = JsonUtility.FromJson<SerializedLevelData>(m_Config.text);
+
+		if (m_IsRandomizedLevels)
+		{
+			var shuffled = Extensions.Shuffle(m_LevelData.Collection.ToArray());
+			m_LevelData.Collection = new List<SerializedLevel>(shuffled);
+		}
 	}
 
 	private void OnEnable()
@@ -108,7 +121,7 @@ public class GameplayManager : MonoBehaviour
 
 	private void SpawnLevel()
 	{
-		SerializedLevel level = JsonUtility.FromJson<SerializedLevel>(m_Config.text);
+		SerializedLevel level = m_IsRandomizedLevels ? m_LevelData.Collection[m_LevelIndex % m_LevelData.Collection.Count] : m_LevelData.Collection[m_SelectedLevelIndex];
 
 		OnLevelStarted?.Invoke(new OnLevelStartedEventArgs(level, m_LevelIndex, IsCurrentLevelBoss(m_LevelIndex)));
 

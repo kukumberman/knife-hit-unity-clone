@@ -10,11 +10,9 @@ public class ThrowableKnife : MonoBehaviour
 	public event Action<ThrowableKnife> OnKnifeHit = null;
 	public event Action<ThrowableKnife> OnWoodHit = null;
 
-	//[Header("Animation")]
-	//[SerializeField] private float m_TweenDuration = 1;
-	//[SerializeField] private Ease m_TweenEase = 
-
 	private Rigidbody2D m_Rigidbody = null;
+
+	private bool isBullshit = false;
 
 	private void Awake()
 	{
@@ -29,9 +27,23 @@ public class ThrowableKnife : MonoBehaviour
 
 	private void OnTriggerEnter2D(Collider2D collision)
 	{
-		if (collision.TryGetComponent<WoodBlock>(out var wood))
+		if (collision.TryGetComponent<KnifeObstacle>(out var knife))
 		{
-			m_Rigidbody.velocity = Vector2.zero;
+			OnKnifeHit?.Invoke(this);
+			PlayAnimation();
+			isBullshit = true;
+		}
+		else if (collision.TryGetComponent<WoodBlock>(out var wood))
+		{
+			//m_Rigidbody.velocity = Vector2.zero;
+			Destroy(m_Rigidbody);
+
+			if (isBullshit)
+			{
+				Debug.Log("bullshit");
+				return;
+			}
+
 			transform.SetParent(wood.ObstaclesParent);
 			gameObject.AddComponent<KnifeObstacle>();
 			OnWoodHit?.Invoke(this);
@@ -43,15 +55,12 @@ public class ThrowableKnife : MonoBehaviour
 			OnAppleHit?.Invoke(this);
 			apple.Animate();
 		}
-		else if (collision.TryGetComponent<KnifeObstacle>(out var knife))
-		{
-			OnKnifeHit?.Invoke(this);
-			PlayAnimation();
-		}
 	}
 
 	private void PlayAnimation()
 	{
+		// bullshit error, better to spawn separate particle object
+
 		Vector3 pos = transform.position;
 		Vector3 target = pos - Vector3.up * 5;
 

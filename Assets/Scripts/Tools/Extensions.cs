@@ -29,4 +29,14 @@ public static class Extensions
 		float t = Mathf.InverseLerp(oldLow, oldHigh, input);
 		return Mathf.Lerp(newLow, newHigh, t);
 	}
+
+	public static T[] Shuffle<T>(T[] array)
+	{
+		for (int i = array.Length - 1; i > 0; i--)
+		{
+			int j = UnityEngine.Random.Range(0, i + 1);
+			(array[i], array[j]) = (array[j], array[i]);
+		}
+		return array;
+	}
 }

@@ -1,10 +1,117 @@
 {
-  "KnifeCount": 10,
-  "Obstacles": [
-    { "Type": "knife", "Angle": 0 },
-    { "Type": "apple", "Angle": 20 },
-    { "Type": "apple", "Angle": 45 },
-    { "Type": "apple", "Angle": 270 },
-    { "Type": "knife", "Angle": 180 }
+  "Collection": [
+    {
+      "KnifeCount": 10,
+      "Obstacles": [
+        { "Type": "knife", "Angle": 0 },
+        { "Type": "apple", "Angle": 20 },
+        { "Type": "apple", "Angle": 45 },
+        { "Type": "apple", "Angle": 270 },
+        { "Type": "knife", "Angle": 180 }
+      ]
+    },
+    {
+      "KnifeCount": 8,
+      "Obstacles": [
+        { "Type": "knife", "Angle": 0 },
+        { "Type": "knife", "Angle": 90 },
+        { "Type": "knife", "Angle": 180 },
+        { "Type": "knife", "Angle": 270 }
+      ]
+    },
+    {
+      "KnifeCount": 12,
+      "Obstacles": [
+        { "Type": "knife", "Angle": 0 },
+        { "Type": "knife", "Angle": 180 }
+      ]
+    },
+    {
+      "KnifeCount": 12,
+      "Obstacles": [
+        { "Type": "knife", "Angle": 0 },
+        { "Type": "knife", "Angle": 135 },
+        { "Type": "knife", "Angle": 225 }
+      ]
+    },
+    {
+      "KnifeCount": 8,
+      "Obstacles": [
+        { "Type": "knife", "Angle": 0 },
+        { "Type": "knife", "Angle": 45 },
+        { "Type": "knife", "Angle": 90 },
+        { "Type": "knife", "Angle": 135 },
+        { "Type": "knife", "Angle": 180 },
+        { "Type": "knife", "Angle": 225 },
+        { "Type": "knife", "Angle": 270 },
+        { "Type": "knife", "Angle": 315 }
+      ]
+    },
+    {
+      "KnifeCount": 12,
+      "Obstacles": [
+        { "Type": "apple", "Angle": 0 },
+        { "Type": "apple", "Angle": 90 },
+        { "Type": "apple", "Angle": 180 },
+        { "Type": "apple", "Angle": 270 }
+      ]
+    },
+    {
+      "KnifeCount": 12,
+      "Obstacles": [
+        { "Type": "apple", "Angle": 0 },
+        { "Type": "apple", "Angle": 180 }
+      ]
+    },
+    {
+      "KnifeCount": 10,
+      "Obstacles": [
+        { "Type": "apple", "Angle": 0 },
+        { "Type": "apple", "Angle": 135 },
+        { "Type": "apple", "Angle": 225 }
+      ]
+    },
+    {
+      "KnifeCount": 12,
+      "Obstacles": [
+        { "Type": "apple", "Angle": 0 },
+        { "Type": "apple", "Angle": 45 },
+        { "Type": "apple", "Angle": 90 },
+        { "Type": "apple", "Angle": 135 },
+        { "Type": "apple", "Angle": 180 },
+        { "Type": "apple", "Angle": 225 },
+        { "Type": "apple", "Angle": 270 },
+        { "Type": "apple", "Angle": 315 }
+      ]
+    },
+    {
+      "KnifeCount": 8,
+      "Obstacles": [
+        { "Type": "knife", "Angle": 0 },
+        { "Type": "apple", "Angle": 45 },
+        { "Type": "knife", "Angle": 90 },
+        { "Type": "apple", "Angle": 135 },
+        { "Type": "knife", "Angle": 180 },
+        { "Type": "apple", "Angle": 225 },
+        { "Type": "knife", "Angle": 270 },
+        { "Type": "apple", "Angle": 315 }
+      ]
+    },
+    {
+      "KnifeCount": 8,
+      "Obstacles": [
+        { "Type": "knife", "Angle": 0 },
+        { "Type": "knife", "Angle": 135 },
+        { "Type": "knife", "Angle": 225 },
+        { "Type": "apple", "Angle": 90 },
+        { "Type": "apple", "Angle": 180 },
+        { "Type": "apple", "Angle": 315 }
+      ]
+    },
+    {
+      "KnifeCount": 14,
+      "Obstacles": [
+      ]
+    }
   ]
 }

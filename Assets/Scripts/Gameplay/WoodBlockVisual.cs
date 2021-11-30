@@ -79,6 +79,8 @@ public class WoodBlockVisual : MonoBehaviour
 	{
 		Transform wood = m_SpriteRenderer.transform;
 
+		wood.localScale = Vector3.zero;
+
 		foreach (Transform t in GetObstacles())
 		{
 			t.localScale = Vector3.zero;
