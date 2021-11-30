@@ -4428,6 +4428,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: '[Screenshot Maker]'
       objectReference: {fileID: 0}
+    - target: {fileID: 416225860135768980, guid: a1a8047ad7c8725499b45da029d52436,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 416225860135769066, guid: a1a8047ad7c8725499b45da029d52436,
         type: 3}
       propertyPath: m_RootOrder
