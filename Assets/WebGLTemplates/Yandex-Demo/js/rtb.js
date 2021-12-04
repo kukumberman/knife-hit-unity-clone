@@ -1,5 +1,5 @@
 const blockBottom = {
-  id: "R-A-1356402-21",
+  id: "R-A-1399059-21",
   renderTo: "rtb-banner",
   size: {
     w: 1000,
@@ -46,12 +46,15 @@ function resize() {
   const h = window.innerHeight
   const w = window.innerWidth
 
-  const yandexOffset = 50
+  const yandexOffset = {
+    x: 400,
+    y: 50
+  }
 
   const desiredSize = {
     aspect: 16 / 9,
     get height() {
-      return h - blockBottom.height - yandexOffset
+      return h - blockBottom.height - yandexOffset.y
     },
     get width() {
       return this.height * this.aspect
@@ -59,7 +62,8 @@ function resize() {
   }
   const container = document.querySelector("#unityContainer")
   container.style.height = desiredSize.height + "px"
-  container.style.width = desiredSize.width + "px"
+  // container.style.width = Math.max(blockBottom.width, w - yandexOffset.x) + "px"
+  container.style.width = Math.max(blockBottom.width, desiredSize.width) + "px"
 }
 
 window.addEventListener("resize", (event) => {
