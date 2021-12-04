@@ -12,6 +12,8 @@ public class SaveManager : MonoBehaviour
 
 	private SaveData m_SaveData = new SaveData();
 
+	public SaveData Data => m_SaveData;
+
 	private void Start()
 	{
 		Load();
